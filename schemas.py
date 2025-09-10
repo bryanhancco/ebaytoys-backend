@@ -55,7 +55,7 @@ class VentaBase(BaseModel):
     total: Decimal = Field(..., gt=0)
 
 class VentaCreate(VentaBase):
-    pass
+    fecha: Optional[datetime] = None
 
 class VentaUpdate(VentaBase):
     pass

@@ -33,5 +33,5 @@ class Venta(Base):
     precio_unitario = Column(DECIMAL(10, 2), nullable=False)
     cantidad = Column(Integer, nullable=False)
     modalidad_pago = Column(SQLEnum(ModalidadPagoEnum), nullable=False)  # Enum para PostgreSQL
-    fecha = Column(DateTime(timezone=True), server_default=func.now())
+    fecha = Column(DateTime(timezone=True), default=func.now(), server_default=func.now(), nullable=False)
     total = Column(DECIMAL(10, 2), nullable=False)

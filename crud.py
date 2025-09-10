@@ -95,7 +95,13 @@ def get_ventas_hoy(db: Session) -> List[models.Venta]:
     ).order_by(models.Venta.fecha.desc()).all()
 
 def create_venta(db: Session, venta: schemas.VentaCreate) -> models.Venta:
-    db_venta = models.Venta(**venta.model_dump())
+    # Crear el diccionario de datos y agregar la fecha actual si no existe
+    venta_data = venta.model_dump()
+    if 'fecha' not in venta_data or venta_data['fecha'] is None:
+        from datetime import datetime
+        venta_data['fecha'] = datetime.now()
+    
+    db_venta = models.Venta(**venta_data)
     db.add(db_venta)
     db.commit()
     db.refresh(db_venta)
